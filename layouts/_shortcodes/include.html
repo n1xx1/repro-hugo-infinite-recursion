@@ -1,0 +1,10 @@
+{{- $page := .Get 0 -}}
+{{- with .Site.GetPage $page -}}
+  {{- partialCached "include" (dict
+    "page" .
+    "ctx" $.Page
+    ) .Path $.Page.Path
+  -}}
+{{- else -}}
+  <div>missing page: {{ $page }}</div>
+{{- end -}}
